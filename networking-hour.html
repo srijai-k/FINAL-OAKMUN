@@ -165,6 +165,79 @@
       animation: fadeUp .6s .05s cubic-bezier(0.4,0,0.2,1) both;
     }
 
+    /* ── GALLERY ── */
+    .gallery-section {
+      background: #001223;
+      padding: 100px 64px;
+      position: relative;
+    }
+    .gallery-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(48,205,215,.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .gallery-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+    .gallery-eyebrow {
+      font-size: .58rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--teal); opacity: .65; margin-bottom: 14px;
+    }
+    .gallery-title {
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 900; letter-spacing: -.03em; line-height: 1;
+      color: var(--white); margin-bottom: 14px;
+    }
+    .gallery-desc {
+      font-size: .9rem; font-weight: 400; line-height: 1.7;
+      color: rgba(250,245,237,.4); max-width: 540px; margin-bottom: 48px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .photo-slot {
+      aspect-ratio: 4/3;
+      border-radius: 14px;
+      background: rgba(48,205,215,.04);
+      border: 1px solid rgba(48,205,215,.1);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      position: relative; overflow: hidden;
+      transition: border-color .25s, background .25s;
+    }
+    .photo-slot:hover { border-color: rgba(48,205,215,.2); background: rgba(48,205,215,.07); }
+    .photo-slot img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: none; }
+    .photo-slot img.loaded { display: block; }
+    .photo-slot-icon { color: rgba(48,205,215,.25); }
+    .photo-slot-label { font-size: .55rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(250,245,237,.2); text-align: center; padding: 0 16px; }
+    .photo-slot.wide { grid-column: span 2; aspect-ratio: 16/7; }
+
+    /* ── NGO LOGOS ── */
+    .ngo-section {
+      background: var(--navy);
+      padding: 100px 64px;
+    }
+    .ngo-inner { max-width: 1100px; margin: 0 auto; }
+    .ngo-logos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .ngo-logo-slot {
+      aspect-ratio: 3/2;
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(250,245,237,.08);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      position: relative; overflow: hidden;
+      transition: border-color .25s, background .25s, transform .25s;
+    }
+    .ngo-logo-slot:hover { border-color: rgba(48,205,215,.18); background: rgba(48,205,215,.04); transform: translateY(-2px); }
+    .ngo-logo-slot img { max-width: 70%; max-height: 60%; object-fit: contain; filter: brightness(0) invert(1); opacity: .45; transition: opacity .2s; display: none; }
+    .ngo-logo-slot img.loaded { display: block; }
+    .ngo-logo-slot:hover img { opacity: .75; }
+    .ngo-logo-placeholder { color: rgba(250,245,237,.15); }
+    .ngo-logo-name { font-size: .56rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,245,237,.2); text-align: center; padding: 0 12px; }
+
     /* ── MOBILE ── */
     @media (max-width: 768px) {
       nav { top: 10px; }
@@ -179,6 +252,10 @@
       .hero { padding: 100px 24px 60px; min-height: auto; }
       .hero-inner { grid-template-columns: 1fr; gap: 0; }
       .hero-deco { display: none; }
+      .gallery-section, .ngo-section { padding: 72px 24px; }
+      .photo-grid { grid-template-columns: 1fr 1fr; }
+      .photo-slot.wide { grid-column: span 2; }
+      .ngo-logos-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
